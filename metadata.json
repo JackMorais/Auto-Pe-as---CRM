@@ -1,0 +1,6 @@
+{
+  "name": "AutoStock - Gestão de Estoque",
+  "description": "Plataforma de gestão de estoque digital para marcas de autopeças, com dashboard administrativo, integração de planilhas, simulador de vendas e documentação técnica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

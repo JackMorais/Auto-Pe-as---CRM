@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "Tenant": {
+      "title": "Tenant",
+      "description": "Uma marca ou cliente do SaaS AutoStock.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "brandName": { "type": "string" },
+        "cnpj": { "type": "string" },
+        "email": { "type": "string", "format": "email" }
+      },
+      "required": ["id", "name", "brandName", "email"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Um item de autopeça cadastrado no estoque de um tenant.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "category": { "type": "string", "enum": ["Motor", "Suspensão", "Freios", "Transmissão", "Elétrica", "Filtros", "Outros"] },
+        "price": { "type": "number" },
+        "quantity": { "type": "number" },
+        "minStockAlert": { "type": "number" },
+        "supplier": { "type": "string" },
+        "tenantId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "sku", "category", "price", "quantity", "minStockAlert", "tenantId", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Registro de histórico de alteração física de estoque.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "productSku": { "type": "string" },
+        "type": { "type": "string", "enum": ["entrada", "saida", "ajuste"] },
+        "quantity": { "type": "number" },
+        "note": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "operator": { "type": "string" },
+        "source": { "type": "string", "enum": ["manual", "sheets-sync", "api-sale", "import-excel"] },
+        "tenantId": { "type": "string" }
+      },
+      "required": ["id", "productId", "productName", "productSku", "type", "quantity", "note", "timestamp", "operator", "source", "tenantId"]
+    },
+    "SalesOrder": {
+      "title": "SalesOrder",
+      "description": "Registro de simulação de venda de canal e-commerce parceiro.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "platform": { "type": "string", "enum": ["Shopify", "Mercado Livre", "WooCommerce", "API Autopeças"] },
+        "totalPrice": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["concluido", "recusado_sem_estoque"] },
+        "tenantId": { "type": "string" }
+      },
+      "required": ["id", "code", "platform", "totalPrice", "timestamp", "status", "tenantId"]
+    }
+  },
+  "firestore": {
+    "tenants/{tenantId}": {
+      "schema": "Tenant",
+      "description": "Coleção raiz de dados cadastrais dos Tenants de marcas de autopeças."
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Catálogo unificado de produtos de autopeças de todas as marcas."
+    },
+    "movements/{movementId}": {
+      "schema": "StockMovement",
+      "description": "Histórico imutável de movimentações de inventário físico."
+    },
+    "sales/{saleId}": {
+      "schema": "SalesOrder",
+      "description": "Histórico de faturamento de pedidos originados por conexões e-commerce."
+    }
+  }
+}
